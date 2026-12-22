@@ -1,3 +1,7 @@
+## Personal copy of Powersaving fw
+
+Here will be some small personal changes for XIAO NRF52 WIO and Promicro nice nano v2 + sensors.
+
 ## About MeshCore
 
 MeshCore is a lightweight, portable C++ library that enables multi-hop packet routing for embedded projects using LoRa and other packet radios. It is designed for developers who want to create resilient, decentralized communication networks that work without the internet.
