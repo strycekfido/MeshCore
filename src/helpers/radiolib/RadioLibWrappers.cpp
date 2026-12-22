@@ -160,7 +160,12 @@ int RadioLibWrapper::recvRaw(uint8_t* bytes, int sz) {
 }
 
 uint32_t RadioLibWrapper::getEstAirtimeFor(int len_bytes) {
-  return _radio->getTimeOnAir(len_bytes) / 1000;
+  uint32_t us = _radio->getTimeOnAir(len_bytes);
+  // Zachyceni chyboveho kodu RadioLibu (preteceni uint32_t nad 60 s)
+  if (us == 0 || us > 60000000UL) {
+    return 5000; // Bezpecny nahradni odhad 5 s
+  }
+  return us / 1000;
 }
 
 bool RadioLibWrapper::startSendRaw(const uint8_t* bytes, int len) {
